@@ -34,28 +34,43 @@ The system is intended for:
 # 6. Main Features
 
 V-Track includes the following features:
-
-- **User Login and Registration:** Allows users to access the system through their accounts.
-- **Vehicle Fleet:** Displays the available vehicles and their information.
-- **Vehicle Search and Filtering:** Helps users find vehicles based on available search and filter options.
-- **Vehicle Reservation:** Allows users to make vehicle bookings.
-- **Reservation History:** Displays users' reservation records.
-- **Admin Dashboard:** Provides administrative access to system management features.
-- **Vehicle Management:** Allows administrators to add, update, and manage vehicle records.
-- **Reservation Management:** Helps administrators monitor and manage reservations.
-- **Booking Modal:** Provides an interface for entering reservation details.
-- **Printable Authorization Form:** Allows relevant reservation information to be printed.
+**Customer Features**
+- Customer Registration – Creates a rider account using a name, date of birth, contact number, and password.
+- Customer Login – Allows registered users to sign in.
+- Age Validation – Checks that a registering rider is at least 18 years old.
+- Vehicle Catalog – Displays vehicle photos, names, categories, seating capacity, daily rates, and availability.
+- Search and Filters – Allows users to search vehicles and filter by category or seating capacity.
+- Sorting Options – Sorts vehicles by fleet order, vehicle name, or daily price.
+- Card and Table Views – Provides two ways to view the vehicle fleet.
+- Vehicle Reservation – Allows customers to select a vehicle and enter rental dates.
+- Quick Date Selection – Provides 1-day, 3-day, and 7-day date presets in the booking dialog.
+- Booking History – Displays the current user's reservation records and statuses.
+- Booking Cancellation – Allows eligible Pending or Approved reservations to be cancelled.
+- Authorization Paper – Allows users to view and print reservation information.
+**Administrator Features**
+- Admin Login – Provides a separate login option for authorized fleet administrators.
+- Admin Dashboard – Displays customer bookings and fleet information.
+- Reservation Management – Allows administrators to approve, reject, and mark bookings as completed/returned.
+- Vehicle Management – Allows administrators to add, edit, and delete vehicle records.
+- Fleet Status Monitoring – Displays whether vehicles are available, reserved, in use, or under maintenance.
+- Booking and Fleet Tables – Presents reservation and vehicle information in organized tables.
+**Interface Features**
+- Animated Splash Screen – Displays an animated V-Track introduction when the application starts.
+- Custom Swing Components – Uses rounded panels, styled buttons, and status indicators.
+- Vehicle Images – Loads vehicle photos from external image links and uses category-based fallback images when needed.
 
 # 7. Technologies Used
 
-The project uses the following technologies:
-
-- **HTML5** – Used to create the structure and content of the website.
-- **CSS3** – Used for the visual design, layout, and animations.
-- **JavaScript** – Used to implement system functions and user interactions.
-- **Tailwind CSS** – Used through its CDN for interface styling.
-- **Font Awesome** – Used for icons and visual elements.
-- **Browser Local Storage** – Used to store system information locally in the browser.
+| Technology | Library	Purpose |
+|---|---|
+| Java |	Main programming language used to develop the application. |
+| Java Swing |	Builds the desktop graphical user interface, windows, dialogs, buttons, tables, and other components. |
+| Java AWT |	Supports layouts, graphics, colors, fonts, and mouse interactions. |
+| Java Time API |	Handles dates, rental periods, and age validation. |
+| Java Collections Framework |	Stores and manages users, vehicles, and reservations during runtime. |
+| Java Streams and Lambda Expressions |	Supports filtering, searching, sorting, and event handling. |
+| SwingWorker | Loads vehicle images in the background to help keep the interface responsive. |
+| Unsplash image URLs |	Supplies vehicle images displayed in the vehicle catalog. |
 
 ## 8. Team Members and Roles
 
@@ -69,30 +84,48 @@ The project uses the following technologies:
 
 # 9. OOP Concepts Demonstrated
 
-The current web implementation is written in JavaScript and uses objects to organize information such as vehicle and reservation records, along with functions to handle system operations.
+V-Track is implemented in Java and organizes its interface, data, and operations using classes and objects. The code demonstrates the four fundamental OOP principles as follows:
+**Encapsulation**
+Encapsulation is demonstrated by keeping interface state and implementation details inside their respective classes. For example, Main and AuthPanel use private fields and private helper methods to manage their internal operations. Related user, vehicle, and reservation information is also grouped into model classes in SystemData.
+**Inheritance**
+Inheritance is demonstrated when custom V-Track classes extend existing Java Swing classes. Examples include:
+- Main extends JFrame
+- RoundedPanel extends JPanel
+- ModernButton extends JButton
+- SplashPanel extends JPanel
+- AuthPanel extends JPanel
+- StatusBadgeRenderer extends DefaultTableCellRenderer
+These classes reuse the properties and functionality of their parent classes while adding V-Track-specific behavior and appearance.
+**Polymorphism**
+Polymorphism is demonstrated through method overriding. V-Track customizes inherited behavior by providing its own implementations of methods such as:
+- paintComponent(Graphics g) in RoundedPanel, ModernButton, and SplashPanel.
+- getTableCellRendererComponent(...) in StatusBadgeRenderer.
+- doInBackground() and done() in the anonymous SwingWorker implementation used to load vehicle images.
+The @Override annotations in the code identify these overridden methods.
+**Abstraction**
+Abstraction is demonstrated through the use of an interface and helper methods that expose necessary operations while keeping implementation details inside the relevant classes.
 
-The four fundamental OOP principles are:
-
-- **Encapsulation:** Organizing related data and operations together within a class.
-- **Inheritance:** Allowing one class to acquire properties and methods from another class.
-- **Polymorphism:** Allowing different classes to implement the same method in different ways.
-- **Abstraction:** Hiding unnecessary implementation details and presenting essential functions to users.
+For example:
+- SimpleDocumentListener is an interface that extends Java's DocumentListener and provides default implementations for document-change events.
+- Methods such as openBookingDialog(), openVehicleDialog(), and openReceiptDialog() provide a clear operation for opening the corresponding dialog without requiring the calling code to manage every UI construction detail.
+- Methods such as getVehicleStatus() provide a simple result while handling the status-checking logic internally.
+These implementations allow the rest of the application to use functionality through defined methods and interfaces.
 
 # 10. Instructions for Running the Program
-
-1. Download or clone the V-Track repository from GitHub.
-2. Open the downloaded project folder.
-3. Locate the `src` folder.
-4. Make sure the following files are present:
-   - `index.html`
-   - `style.css`
-   - `script.js`
-   - `login.js`
-5. Open `index.html` using a web browser.
-6. Make sure you have an internet connection because the project uses external CDN resources for some interface components.
-
-
-# 12. Known Limitations
+Keep the following three Java source files in the same project folder:
+V-Track/
+│
+├── Main.java
+├── AuthAndDialogs.java
+├── SystemData.java
+└── README.md
+File Descriptions:
+- Main.java – Contains the main application window, navigation tabs, vehicle catalog, reservation views, admin dashboard, and application startup method.
+- AuthAndDialogs.java – Contains authentication screens, custom Swing components, booking and vehicle dialogs, receipt/authorization paper dialogs, and reusable interface helpers.
+- SystemData.java – Contains the User, Vehicle, and Reservation data model classes, application data collections, sample records, age validation, and vehicle-status logic.
+- README.md – Provides project information, features, setup instructions, and documentation.
+  
+# 11. Known Limitations
 
 - The system currently operates as a browser-based application.
 - System information is stored locally in the browser rather than in a centralized online database.
@@ -100,7 +133,7 @@ The four fundamental OOP principles are:
 - The current authentication implementation uses client-side JavaScript and is not suitable for secure production authentication.
 - The system requires an internet connection for externally hosted interface resources.
 
-# 13. Future Improvements
+# 12. Future Improvements
 
 Possible improvements for future versions include:
 
@@ -111,7 +144,7 @@ Possible improvements for future versions include:
 - Adding email or SMS reservation notifications.
 - Improving administrative reporting and reservation monitoring.
 
-## 14. Project Contributors
+## 13. Project Contributors
 
 **Developed by:**  
 KANEN BUSENG
